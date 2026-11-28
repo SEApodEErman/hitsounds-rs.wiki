@@ -8,8 +8,9 @@ cargo run -p hitsounds-rs              # debug build
 cargo run -p hitsounds-rs --release    # smooth timeline and audio
 ```
 
-The fetch script downloads ONNX Runtime (Microsoft's CPU build, pinned and checked
-against its SHA-256) for drum separation; the build copies it next to the exe. Without
+The fetch script downloads ONNX Runtime (Microsoft's CPU build from the NuGet package
+`Microsoft.ML.OnnxRuntime`, pinned and checked against its SHA-256) for drum
+separation; the build copies it next to the exe. Without
 it, everything except separation works.
 
 ## Test and lint
@@ -83,16 +84,19 @@ settings are never touched.
 |---|---|
 | `HITSOUNDS_RS_QA_SIZE=1440x860` | Starts with this window size. |
 | `HITSOUNDS_RS_QA_CAPTURE=<file>` | When `<file>` contains a PNG path, the app saves a screenshot of its window there and deletes `<file>`. |
-| `HITSOUNDS_RS_QA_INPUT=<file>` | Reads one input event per write: `move x y`, `down x y`, `up x y`, `rightdown x y`, `key F8`, `key E ctrl`, `wheel x y lines [ctrl\|shift\|alt]`. Coordinates are in UI points (pixels divided by the interface scale). |
+| `HITSOUNDS_RS_QA_INPUT=<file>` | Reads one input event per write: `move x y`, `down x y`, `up x y`, `rightdown x y`, `key F8`, `key E ctrl`, `wheel x y lines [ctrl\|shift\|alt]`, `type some text`, `drop <path>`. Coordinates are in UI points (pixels divided by the interface scale). |
 
 These are compiled out of release builds. The README screenshots were taken with them.
 
 ## Releasing
 
-1. Set `version` in the workspace `Cargo.toml` (for example `0.1.0-alpha.2`) and commit.
-2. Tag and push: `git tag v0.1.0-alpha.2` then `git push origin v0.1.0-alpha.2`.
-3. The **Release** workflow tests, builds and packages, then opens a **draft** release
-   with generated notes, the setup, the portable zip and `SHA256SUMS.txt`.
+1. Set `version` in the workspace `Cargo.toml` (for example `0.1.0-beta.2`), run
+   `cargo update -w`, and commit.
+2. Push `main`, then tag and push the tag: `git tag -a v0.1.0-beta.2 -m "hitsounds-rs
+   0.1.0-beta.2"` then `git push origin v0.1.0-beta.2`.
+3. The **CI** workflow runs clippy and the tests, then builds and packages, and opens
+   a **draft** release with generated notes, the setup, the portable zip and
+   `SHA256SUMS.txt`.
 4. Edit the notes and press **Publish**. Only published releases reach the updater.
    A version with a `-` suffix is marked as a prerelease.
 
