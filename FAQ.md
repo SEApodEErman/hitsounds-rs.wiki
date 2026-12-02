@@ -3,14 +3,30 @@
 ### Which osu! versions and modes does it support?
 
 osu!stable, standard and catch. osu!lazer, taiko and mania maps aren't supported. You
-can still import hitsounds from a mania hitsound diff into a new project.
+can still import the hitsounds of a standard, catch or mania hitsound difficulty, into
+a new project or the open one: see the next question.
+
+### Can I start from a map that already has hitsounds?
+
+Yes. **File** > **Import hitsounds from a difficulty…** (or drop the `.osu` on the
+window) reads a hitsounded difficulty into the open project. **File** > **New project
+from a hitsounded difficulty…** starts a project from one. Custom samples there are
+often mixes: several sounds baked into one file, sometimes moved to another sample
+set. The import takes them apart, so each sound becomes one channel on the slot where
+it plays alone. The **Import** tab shows why each sound got its slot, lets you change
+it, and checks that the channels rebuild every hit. You can also bring in custom slider
+body and tick sounds, or import another difficulty as per-difficulty overrides on top of
+**Base**. Keysounds you add afterwards merge with them at export, as any channel does.
 
 ### Is it safe to use on my mapset?
 
-Direct export backs up every `.osu` file it changes to `<project>.hsproj\backups\`
-first. It reads the result back and checks every hit before it writes, and blocks the
-export if anything doesn't match. **Hitsound-only copies** never touches the mapset.
-It's still a beta, so keep your own backups of maps you care about.
+Direct export backs up every `.osu` file and sample it changes to
+`<project>.hsproj\backups\` first, and you can roll back to any backup directly from
+**Export** > **Backups** (which backs up the current files before restoring). It reads
+the result back and checks every hit before it writes, and blocks the export if anything
+doesn't match. **Hitsound-only copies** never touches the mapset. While you edit,
+unsaved changes are also saved to a recovery copy so you can restore them if the app
+closes unexpectedly. Keep your own backups of maps you care about.
 
 ### Does hitsounds-rs send any data?
 
@@ -27,7 +43,7 @@ follow the osu! wiki, Mapping Tools and listening tests in osu!stable.
 
 ### Windows says "Windows protected your PC".
 
-Beta builds aren't code signed yet. Choose **More info** > **Run anyway**. See
+Builds aren't code signed. Choose **More info** > **Run anyway**. See
 [[Setting Up|Setting-Up]].
 
 ### Installer or portable?
@@ -43,13 +59,15 @@ It needs to write to its own folder. Move it out of a read-only location (such a
 
 ### An older version can't open my project.
 
-0.1.0-beta.2 saves projects in a newer format, which earlier versions refuse to open.
-Update to the latest version, or open a copy you saved before.
+Newer versions sometimes bump the project file format for new features (format 2 in
+0.1.0-beta.2, format 3 in 1.0.0 for custom slider sounds), and earlier versions refuse to open a
+newer format. Update to the latest version, or open a copy you saved before.
 
 ### How do I uninstall?
 
 **Settings** > **Apps** > **hitsounds-rs** > **Uninstall**, or delete the portable
-folder. To remove your settings as well, delete `%APPDATA%\dev.hitsounds-rs.app`.
+folder. To remove your settings, recovery copies, updates and drum model as well,
+delete `%APPDATA%\dev.hitsounds-rs.app` and `%LOCALAPPDATA%\dev.hitsounds-rs.app`.
 
 ## Using it
 
@@ -96,6 +114,14 @@ Each note plays only if it lands on an object. Select the chord in the piano rol
 press **Ctrl+G** to group it onto one moment. Hollow notes in the piano roll are the
 ones a difficulty won't play.
 
+### Can I set custom slider slide, whistle or tick sounds?
+
+Yes. **File** > **Project settings** > **Slider sounds** sets project-wide custom
+`sliderslide`, `sliderwhistle` and `slidertick` samples (or mutes them). On a
+difficulty tab, click a slider's body in the **Objects** lane to see what it plays or
+assign a per-slider `sliderslide` or `sliderwhistle` override — or drag a sample from
+the Browser directly onto the slider body.
+
 ### The lanes scroll under the playhead while the song plays. Can the page turn instead?
 
 While the song plays, the playhead stays in one place and the lanes scroll under it,
@@ -108,9 +134,15 @@ motion on, the view always turns pages.
 
 When channels of different sample sets play the same kind of sound at once, the higher
 channel's set wins and the others are mixed into it, as in Mapping Tools. The map
-sounds as you built it. Turn on **App settings** > **Difficulty review** > **List
-moments where sample sets merge** to see those moments as **Sets merged** issues.
-Hover one in the issue list to see which channels were merged into which set.
+sounds as you built it. Turn on **App settings** > **Sample set merges** > **Show where
+sample sets merge** to see them in each difficulty:
+
+- An amber mark with a count at the end of a channel's name shows how many of its hits
+  were merged into a higher channel's set. Click it to jump to the next one.
+- An amber bar under a hit marks it. Hover the hit to see which set it plays in, and
+  under which channel.
+- The Difficulty review lists each moment as a **Sets merged** issue. Hover one to see
+  which channels were merged into which set.
 
 ### Can I edit the map in osu! while hitsounds-rs is open?
 
