@@ -1,13 +1,15 @@
 ## Requirements
 
-- Windows 10 or 11, 64-bit.
+- Windows 10 or 11 (64-bit), macOS 11 or later on Apple Silicon, or 64-bit Linux
+  (x86-64) with glibc 2.35 or later.
 - osu!stable with at least one mapset in its Songs folder.
 - A skin folder with osu!'s default hitsound files (see [Skin samples](#skin-samples)).
 
 ## Install
 
 Download the latest build from
-[Releases](https://github.com/SEApodEErman/hitsounds-rs/releases). There are two kinds:
+[Releases](https://github.com/SEApodEErman/hitsounds-rs/releases). On Windows there
+are two kinds:
 
 | File | What it does |
 |---|---|
@@ -16,11 +18,37 @@ Download the latest build from
 
 Both kinds keep their settings in the same place, so you can switch between them.
 
+| File | What it does |
+|---|---|
+| `hitsounds-rs-<version>-macos-arm64.dmg` | macOS on Apple Silicon (M1 or later). Open it and drag **hitsounds-rs** to **Applications**. |
+| `hitsounds-rs-<version>-linux-x86_64.AppImage` | Linux on x86-64. Make it executable (`chmod +x`, or **Allow executing** in its Properties) and run it. It needs no install. |
+
+Windows installs updates itself. On macOS and Linux, hitsounds-rs tells you when a new
+version is out, and you download it from Releases.
+
 ### "Windows protected your PC"
 
 Builds aren't code signed, so Microsoft Defender SmartScreen doesn't know
 them. The first time you run the setup or the exe, choose **More info** >
 **Run anyway**. Updates that hitsounds-rs downloads itself don't ask again.
+
+### "hitsounds-rs" can't be opened (macOS)
+
+The app isn't notarized by Apple, so macOS stops it the first time. Open
+**System Settings** > **Privacy & Security**, scroll down to the message about
+hitsounds-rs, and choose **Open Anyway**. macOS asks once more; after that it opens
+normally.
+
+### The AppImage won't start (Linux)
+
+If it says FUSE is missing, run it with `--appimage-extract-and-run`. It needs no
+`libfuse2`.
+
+### osu! under Wine
+
+hitsounds-rs finds the osu! app for macOS by itself. For any other Wine setup, choose
+the Songs folder inside its Wine prefix once, under **App settings** > **osu! Songs folder**
+(on macOS, press **Cmd+Shift+G** in the folder dialog to type a path).
 
 ## First run
 
@@ -89,6 +117,29 @@ created there without asking. Without one, hitsounds-rs asks where to save each 
 | **Editor & Audio** | Slowed playback, sample set merges, the Hit volume lane, interface scale and motion. |
 | **Shortcuts** | Every keyboard shortcut. Type in **Search shortcuts** to filter them by name, group or key, then click **Change** and press the new key. |
 | **Updates** | The update check, described below. |
+
+### Language
+
+hitsounds-rs speaks English, 日本語 (Japanese), 简体中文 (Simplified Chinese), 한국어
+(Korean), Русский (Russian) and Español (Spanish). On first run it follows your Windows
+display language, and uses English if yours isn't one of these.
+
+To change it, open **App settings** (**Ctrl+,**). The **Language** picker sits at the
+top, above the tabs, so it's there whichever tab is open. Each language is listed in
+its own name, and the label always keeps the English word beside it (for example
+**言語 · Language**), so you can find your way back from a language you can't read.
+**System default** goes back to following Windows. The change applies at once, with no
+restart. You can also type `language` in the command palette (**Ctrl+K**).
+
+The command palette searches in English as well as in your language, so the command
+names in English guides and videos still work.
+
+Canonical osu! terms stay as osu! writes them in every language: sample file names
+such as `soft-hitclap` and `slidertick`, `.osu`, the Normal, Soft and Drum sample sets,
+SoundFont and MIDI. Japanese, Chinese and Korean text uses the bundled Noto Sans CJK
+font, so it looks the same on every PC whatever language packs Windows has. Channel
+names you type, and the names of the starter drum kit's channels, are project data and
+stay as they are when you switch.
 
 **F1** opens the shortcut and gesture list. Its **How it works** tab explains, in a few
 lines each, the Base and difficulty layers, the 3×4 osu! slots and their priority, the

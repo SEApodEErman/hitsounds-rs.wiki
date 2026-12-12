@@ -34,6 +34,15 @@ Only the update check: one request to GitHub Releases when the app starts, with 
 app's version as the user agent. Crash reports are written to a local file and never
 sent. Turn the update check off in **App settings** > **Updates**.
 
+### Can I use hitsounds-rs in my language?
+
+Yes, if it's English, Japanese, Simplified Chinese, Korean, Russian or Spanish. It
+follows your Windows display language at first. Change it any time in **App settings**
+(**Ctrl+,**) with the **Language** picker at the top, or type `language` in the command
+palette (**Ctrl+K**); the change applies at once. The palette also finds commands by
+their English names. See [[Setting Up|Setting-Up#language]]. To add a language, open a
+pull request with a new `crates/hitsounds-rs/locales/<language>.ftl`.
+
 ### Is this an official osu! tool?
 
 No. It's a fan-made tool and isn't affiliated with osu! or ppy. Its hitsound rules
@@ -107,7 +116,9 @@ name, so `kick.wav` starts on Drum / Normal. See
 
 ### How do I jump to a time, bar or bookmark?
 
-Click the timecode in the toolbar and type a time (`01:23.456`), milliseconds, a bar
+To get somewhere quickly, click or drag the bar along the bottom of the timeline: it is
+the whole song, with its bookmarks and Kiai time. To land on an exact spot, click the
+timecode in the toolbar and type a time (`01:23.456`), milliseconds, a bar
 and beat such as `b34:2`, or paste a timestamp from the osu! editor. **[** and **]**
 step through the map's editor bookmarks, which show as blue ticks on the ruler. See
 [[First Project|First-Project#find-your-way-around-the-song]].
