@@ -39,6 +39,26 @@ The app isn't notarized by Apple, so macOS stops it the first time. Open
 hitsounds-rs, and choose **Open Anyway**. macOS asks once more; after that it opens
 normally.
 
+### The Dock icon keeps bouncing (macOS)
+
+If hitsounds-rs bounces in the Dock and never opens, with no message, macOS is
+holding the app while it checks it, and *Open Anyway* may not help. Remove the
+"downloaded from the internet" mark from the app:
+
+1. Right-click the bouncing icon and choose **Force Quit**.
+2. Open **System Settings** > **Privacy & Security** > **App Management** and turn on
+   **Terminal** (add it with **+** if it isn't listed). Without this, the next step
+   says "Operation not permitted".
+3. Quit Terminal (Cmd+Q), open it again, paste this line and press Return:
+
+   ```sh
+   xattr -dr com.apple.quarantine /Applications/hitsounds-rs.app
+   ```
+
+4. Open hitsounds-rs. You can turn **Terminal** off again under **App Management**.
+
+Each new version is a new download, so it may need this again.
+
 ### The AppImage won't start (Linux)
 
 If it says FUSE is missing, run it with `--appimage-extract-and-run`. It needs no
@@ -87,6 +107,16 @@ To add samples, drop files from Explorer on a Browser folder, or copy them in Ex
 and press **Ctrl+V** over the Browser. Folders of per-note samples show as keysound
 kits; see [[Keysounds]].
 
+Libraries of any size are listed in full. The first scan runs in the background, and
+later starts open the Browser at once. In a big library:
+
+- **Recent** at the top lists the samples and kits you loaded last.
+- **Right-click** a folder or sample to add it to **Favourites**, or to **Search in this
+  folder** (also **Ctrl+F** with a folder selected).
+- **Alt+click** a folder to open or close everything inside it.
+- Files added outside the app show up the next time it starts. To see them now, use the
+  refresh button at the top of the Browser.
+
 ### Keysounds (optional)
 
 To keysound with a SoundFont, add the `.sf2` file here with **Add SoundFont…**, or
@@ -121,14 +151,14 @@ created there without asking. Without one, hitsounds-rs asks where to save each 
 ### Language
 
 hitsounds-rs speaks English, 日本語 (Japanese), 简体中文 (Simplified Chinese), 한국어
-(Korean), Русский (Russian) and Español (Spanish). On first run it follows your Windows
+(Korean), Русский (Russian) and Español (Spanish). On first run it follows your system's
 display language, and uses English if yours isn't one of these.
 
 To change it, open **App settings** (**Ctrl+,**). The **Language** picker sits at the
 top, above the tabs, so it's there whichever tab is open. Each language is listed in
 its own name, and the label always keeps the English word beside it (for example
 **言語 · Language**), so you can find your way back from a language you can't read.
-**System default** goes back to following Windows. The change applies at once, with no
+**System default** goes back to following your system. The change applies at once, with no
 restart. You can also type `language` in the command palette (**Ctrl+K**).
 
 The command palette searches in English as well as in your language, so the command
@@ -137,7 +167,7 @@ names in English guides and videos still work.
 Canonical osu! terms stay as osu! writes them in every language: sample file names
 such as `soft-hitclap` and `slidertick`, `.osu`, the Normal, Soft and Drum sample sets,
 SoundFont and MIDI. Japanese, Chinese and Korean text uses the bundled Noto Sans CJK
-font, so it looks the same on every PC whatever language packs Windows has. Channel
+font, so it looks the same on every computer whatever language packs are installed. Channel
 names you type, and the names of the starter drum kit's channels, are project data and
 stay as they are when you switch.
 
