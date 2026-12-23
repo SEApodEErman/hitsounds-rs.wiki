@@ -19,6 +19,7 @@ it, everything except separation works.
 ## Test and lint
 
 ```sh
+cargo fmt --all                         # CI checks the formatting
 cargo test --workspace                  # all crates, including egui_kittest UI tests
 cargo clippy --workspace --all-targets  # CI treats warnings as errors
 ```
@@ -26,10 +27,14 @@ cargo clippy --workspace --all-targets  # CI treats warnings as errors
 Tests that need the real Demucs model are ignored by default; see the top of
 `crates/hs-separate/tests/parity.rs` and `crates/hs-session/tests/separation.rs`.
 
-CI runs clippy and the tests on Windows, macOS and Linux, and `cargo audit`, for every push to `main` and
+CI checks formatting, runs clippy and the tests on Windows, macOS and Linux, and `cargo audit`, for every push to `main` and
 every pull request.
 
 ## Layout
+
+To find your way in the code, start with the
+[code tour](https://github.com/SEApodEErman/hitsounds-rs/blob/main/docs/code-tour.md): the path
+of one edit, and which file to open to change what.
 
 ```text
 crates/
@@ -39,7 +44,7 @@ crates/
   hs-export/     apply hitsounds to difficulties, WAV/OGG, backups and restore, ranking checks
   hs-separate/   drum stem separation (HT-Demucs FT drums through ONNX Runtime)
   hs-session/    editor session: project, undo, mapset watch, playback, separation, settings
-  hitsounds-rs/  the Windows app (egui and eframe)
+  hitsounds-rs/  the app (egui and eframe)
 docs/            design, decisions, osu! findings, methodology, file formats
 installer/       Inno Setup script
 tools/           ONNX Runtime fetch, Demucs export, packaging, demo mapset, wiki publish
@@ -65,6 +70,8 @@ the app crate holds UI state only.
 - **Never commit model weights or `.onnx` files.**
 - Code ported from Mapping Tools (MIT) gets a header comment naming the source file and
   an entry in `THIRD_PARTY_NOTICES.md`.
+- After any change to `Cargo.lock`, run `python tools/third-party-licenses.py` and commit
+  the updated `THIRD_PARTY_LICENSES.txt`. CI fails if it is out of date.
 
 ## A demo mapset
 
@@ -87,7 +94,7 @@ settings are never touched.
 |---|---|
 | `HITSOUNDS_RS_QA_SIZE=1440x860` | Starts with this window size. |
 | `HITSOUNDS_RS_QA_CAPTURE=<file>` | When `<file>` contains a PNG path, the app saves a screenshot of its window there and deletes `<file>`. |
-| `HITSOUNDS_RS_QA_INPUT=<file>` | Reads one input event per write: `move x y`, `down x y`, `up x y`, `rightdown x y`, `key F8`, `key E ctrl`, `wheel x y lines [ctrl\|shift\|alt]`, `type some text`, `drop <path>`. Coordinates are in UI points (pixels divided by the interface scale). |
+| `HITSOUNDS_RS_QA_INPUT=<file>` | Reads one input event per write: `move x y`, `down x y`, `up x y`, `rightdown x y`, `key F8`, `key E ctrl shift`, `wheel x y lines [ctrl\|shift\|alt]`, `hold shift` (modifiers for the events that follow; `hold` alone lets go), `type some text`, `drop <path>`. Coordinates are in UI points (pixels divided by the interface scale). |
 
 These are compiled out of release builds. The README screenshots were taken with them.
 
